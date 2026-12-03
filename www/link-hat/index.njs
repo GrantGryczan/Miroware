@@ -57,7 +57,7 @@ this.value += html`
 					</div>
 					<div id="details" style="opacity: 1;">
 						<div style="color: red;">
-							<strong>Warning:</strong> This no longer functions and is only here so you can retrieve your links.
+							<strong>Warning:</strong> This no longer functions and is only here so you can retrieve your links. The new Link Hat can be found here: <a href="https://linkh.at/">linkh.at</a>
 						</div>
 					</div>
 				</form>`;
