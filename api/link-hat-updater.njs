@@ -46,10 +46,6 @@ async function maybeConvert(inputLink) {
   const outputUrl = new URL("https://linkh.at/redirect?");
 
   for (const [url, weight] of weightsByLocation) {
-    if (!outputUrl.endsWith("?")) {
-      outputUrl += "&";
-    }
-
     const compressedUrl = url.replace(/[^\/]*\/\//, "");
     outputUrl.searchParams.set(compressedUrl, weight.toString());
   }
