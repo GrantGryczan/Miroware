@@ -8,6 +8,11 @@ async function maybeConvert(inputLink) {
 
   const sub = link.hostname.slice(0, -".linkh.at".length);
   const val = link.pathname.slice(1);
+
+  if (sub === "" && val === "redirect") {
+    return inputLink;
+  }
+
   const urls = await users
     .findOne({ concats: { $elemMatch: { sub, val } } })
     .then((user) =>
