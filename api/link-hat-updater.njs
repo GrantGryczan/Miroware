@@ -6,7 +6,7 @@ async function maybeConvert(inputLink) {
     return inputLink;
   }
 
-  const sub = link.hostname.slice(0, -"linkh.at".length);
+  const sub = link.hostname.slice(0, -".linkh.at".length);
   const val = link.pathname.slice(1);
   const urls = await users
     .findOne({ concats: { $elemMatch: { sub, val } } })
