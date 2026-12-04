@@ -51,7 +51,9 @@ async function maybeConvert(inputLink) {
     }
 
     const compressedUrl = url.replace(/[^\/]*\/\//, "");
-    outputUrl += encodeURIComponent(compressedUrl).replaceAll("%2F", "/");
+    outputUrl += encodeURIComponent(compressedUrl)
+      .replaceAll("%2F", "/")
+      .replaceAll("%3F", "?");
 
     if (weight === 1) {
       continue;
