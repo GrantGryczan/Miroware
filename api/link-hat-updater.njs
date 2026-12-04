@@ -43,7 +43,7 @@ async function maybeConvert(inputLink) {
     return inputLink;
   }
 
-  let outputUrl = "https://linkh.at/redirect?";
+  const outputUrl = new URL("https://linkh.at/redirect?");
 
   for (const [url, weight] of weightsByLocation) {
     if (!outputUrl.endsWith("?")) {
@@ -51,18 +51,15 @@ async function maybeConvert(inputLink) {
     }
 
     const compressedUrl = url.replace(/[^\/]*\/\//, "");
-    outputUrl += encodeURIComponent(compressedUrl)
-      .replaceAll("%2F", "/")
-      .replaceAll("%3F", "?");
-
-    if (weight === 1) {
-      continue;
-    }
-
-    outputUrl += "=" + weight;
+    outputUrl.searchParams.set(compressedUrl, weight.toString());
   }
 
-  return outputUrl;
+  outputUrl.search = outputUrl.search
+    .replaceAll("%2F", "/")
+    .replaceAll("%3F", "?")
+    .replace(/=1(?=&|$)/g, "");
+
+  return outputUrl.href;
 }
 
 const output = (
