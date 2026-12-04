@@ -53,11 +53,11 @@ this.value += html`
 						</button>
 					</div>
 					<div>
-						<button id="save" class="mdc-button mdc-button--raised spaced mdc-ripple" type="submit">Create</button><button id="delete" class="mdc-button spaced hidden">Delete</button>
+						<button id="save" class="mdc-button mdc-button--raised spaced mdc-ripple" type="submit" hidden>Create</button><button id="delete" type="button" class="mdc-button spaced hidden">Delete</button>
 					</div>
 					<div id="details" style="opacity: 1;">
 						<div style="color: red;">
-							<strong>Warning:</strong> This no longer functions and is only here so you can retrieve your links. The new Link Hat can be found here: <a href="https://linkh.at/">linkh.at</a>
+							<strong>Warning:</strong> This no longer functions and is only here for viewing/deleting old links. The new Link Hat can be found at <a href="https://linkh.at/">https://linkh.at/</a>, and here is a tool to <a href="/link-hat/updater">update your links</a>.
 						</div>
 					</div>
 				</form>`;
