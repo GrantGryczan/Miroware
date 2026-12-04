@@ -31,7 +31,7 @@ async function maybeConvert(inputLink) {
   }
 
   if (weightsByLocation.size === 1) {
-    return weightsByLocation.values().next().value;
+    return weightsByLocation.keys().next().value;
   }
 
   if (weightsByLocation.size === 0) {
