@@ -12,7 +12,7 @@ this.value += html`
 					<textarea id="input" class="mdc-text-field__input" rows="8"></textarea>
 					<label class="mdc-floating-label" for="input">Input</label>
 				</div><br>
-				<button id="convert" type="button">Convert</button><br><br>
+				<button id="convert" type="button" class="mdc-button mdc-button--raised mdc-ripple">Convert</button><br><br>
 				<div class="mdc-text-field mdc-text-field--textarea mdc-text-field--fullwidth">
 					<textarea id="output" class="mdc-text-field__input" rows="8" readonly></textarea>
 					<label class="mdc-floating-label alwaysFloat" for="output">Output</label>
