@@ -10,9 +10,10 @@ async function maybeConvert(inputLink) {
   const val = link.pathname.slice(1);
   const urls = await users
     .findOne({ concats: { $elemMatch: { sub, val } } })
-    .then(
-      (user) =>
-        user.concats.find((item) => item.sub === sub && item.val === val).urls,
+    .then((user) =>
+      user
+        ? user.concats.find((item) => item.sub === sub && item.val === val).urls
+        : [],
     );
 
   const weightsByLocation = new Map();
@@ -29,7 +30,11 @@ async function maybeConvert(inputLink) {
     weightsByLocation.set(normalizedUrl, weight);
   }
 
-  if (weightsByLocation.size < 2) {
+  if (weightsByLocation.size === 1) {
+    return weightsByLocation.values().next().value;
+  }
+
+  if (weightsByLocation.size === 0) {
     return inputLink;
   }
 
