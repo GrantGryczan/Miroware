@@ -7,9 +7,9 @@ async function maybeConvert(inputLink) {
   }
 
   const sub = link.hostname.slice(0, -".linkh.at".length);
-  const val = link.pathname.slice(1);
+  const val = link.pathname.slice(1) + link.search;
 
-  if (sub === "" && val === "redirect") {
+  if (sub === "" && val.startsWith("redirect?")) {
     return inputLink;
   }
 
