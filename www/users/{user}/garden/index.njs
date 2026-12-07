@@ -61,7 +61,7 @@ this.value += html`
 							<a href="/billing">Get more storage</a>`}
 						</div>${user.storageTier ? "" : html`
 						<a id="pricingLink" href="/pricing" target="_blank" rel="noreferrer noopener">
-							I pay hosting costs out of pocket, and it's not cheap. If you can, <span style="text-decoration: underline;">support File Garden and get more storage</span>!
+							File Garden has been maintained by a solo software engineer without AI for 7+ years. If you can, please <span style="text-decoration: underline;">support me and get more storage</span>!
 						</a>`}${true || this.req.cookies.hidesurvey1 ? "" : html`
 						<div style="flex-shrink: 0; white-space: normal; padding: 6px 0; border-top: 1px solid rgba(255, 255, 255, .12);">
 							Hey, would you mind answering a one-minute poll about your interest in File Garden?
