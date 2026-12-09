@@ -33,7 +33,7 @@ async function maybeConvert(inputLink) {
       continue;
     }
 
-    const location = normalizedUrl.href.replace(/[^\/]*\/\//, "");
+    const location = normalizedUrl.replace(/[^\/]*\/\//, "");
 
     let weight = weightsByLocation.get(location) ?? 0;
     weight++;
